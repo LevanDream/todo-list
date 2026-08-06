@@ -29,9 +29,18 @@ export const useTodos = () => {
         }
     };
 
+    const deleteTodo = async (id) => {
+        try {
+            await api.delete(`/todos/${id}`);
+            setTodos((prev) => prev.filter((todo) => todo.id !== id));
+        } catch (err) {
+            throw new Error('Ошибка при удалении задачи');
+        }
+    };
+
     useEffect(() => {
         fetchTodos();
     }, []);
 
-    return { todos, loading, error, addTodo, refetch: fetchTodos };
+    return { todos, loading, error, addTodo, deleteTodo, refetch: fetchTodos };
 };

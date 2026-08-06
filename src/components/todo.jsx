@@ -1,10 +1,10 @@
-import { Button, Checkbox, Container, Flex, Loader, Paper, Stack, Text, TextInput } from "@mantine/core";
+import { ActionIcon, Button, Checkbox, Container, Flex, Loader, Paper, Stack, Text, TextInput } from "@mantine/core";
 import { useTodos } from "../hooks/use-todo";
 import { useForm } from "react-hook-form";
-import { Add } from "iconsax-reactjs";
+import { Add, Trash } from "iconsax-reactjs";
 
 export const Todo = () => {
-    const { todos, loading, addTodo } = useTodos();
+    const { todos, loading, addTodo, deleteTodo } = useTodos();
 
     const {
         register,
@@ -21,6 +21,14 @@ export const Todo = () => {
         try {
             await addTodo(data.title);
             reset();
+        } catch (error) {
+            console.error(error);
+        }
+    };
+
+    const handleDelete = async (id) => {
+        try {
+            await deleteTodo(id);
         } catch (error) {
             console.error(error);
         }
@@ -62,11 +70,20 @@ export const Todo = () => {
                     ) : (
                         <Stack gap="sm">
                             {todos.map((todo) => (
-                                <Flex key={todo.id} align="center" gap="sm">
-                                    <Checkbox checked={todo.completed} readOnly />
-                                    <Text td={todo.completed ? 'line-through' : 'none'}>
-                                        {todo.title}
-                                    </Text>
+                                <Flex key={todo.id} align="center" justify="space-between" gap="sm">
+                                    <Flex align="center" gap="sm">
+                                        <Checkbox checked={todo.completed} readOnly />
+                                        <Text td={todo.completed ? 'line-through' : 'none'}>
+                                            {todo.title}
+                                        </Text>
+                                    </Flex>
+                                    <ActionIcon
+                                        color="red"
+                                        variant="subtle"
+                                        onClick={() => handleDelete(todo.id)}
+                                    >
+                                        <Trash size={18} />
+                                    </ActionIcon>
                                 </Flex>
                             ))}
                         </Stack>
