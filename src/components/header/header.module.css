@@ -1,0 +1,38 @@
+:root {
+    --gradient-color: linear-gradient(90deg, #0f172a, #4338ca);
+    --hover-color: #aba4f7;
+}
+
+.header {
+    padding: 20px;
+    background: var(--gradient-color);
+}
+
+.headerBlock {
+    display: flex;
+    justify-content: space-between;
+}
+
+.logo {
+    color: white;
+}
+
+.logo:hover {
+    color: var(--hover-color);
+    transition: 0.3s;
+}
+
+.navs {
+    display: flex;
+    gap: 20px;
+    margin-top: 10px;
+}
+
+.navs a {
+    color: white;
+}
+
+.navs a:hover {
+    color: var(--hover-color);
+    transition: 0.3s;
+}
